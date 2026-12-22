@@ -21,7 +21,7 @@ class StudioMediaController extends Controller
 {
     /**
      * GET /api/studio/media
-     * Hanya media milik creator yang sedang login. Query opsional: ?search=, ?type=
+     * Hanya media milik creator yang sedang login. Query opsional: ?search=, ?type=, ?sort=newest
      */
     public function index(Request $request)
     {
@@ -29,7 +29,7 @@ class StudioMediaController extends Controller
             ->search($request->query('search'))
             ->ofType($request->query('type'))
             ->withCount('users')
-            ->orderBy('id')
+            ->sorted($request->query('sort'))
             ->paginate(10)
             ->withQueryString();
 
