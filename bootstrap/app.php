@@ -25,6 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureUserHasRole::class,
         ]);
 
+        // Di hosting seperti Railway, HTTPS diterima proxy lalu diteruskan ke Laravel sebagai HTTP.
+        // Percayai header X-Forwarded-* dari proxy supaya URL yang dibuat Laravel (misalnya link
+        // pagination) tetap https://. Tidak berpengaruh saat dijalankan lokal tanpa proxy.
+        $middleware->trustProxies(at: '*');
+
         // Cek role SEBELUM Route Model Binding, supaya role "user" selalu mendapat 403 di
         // /api/studio/media/{id}, tidak bisa "mengintip" id mana yang ada lewat beda 403/404.
         $middleware->prependToPriorityList(SubstituteBindings::class, EnsureUserHasRole::class);

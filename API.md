@@ -2,6 +2,8 @@
 
 Base URL lokal: `http://127.0.0.1:8000/api`
 
+Base URL production (Railway): `https://api-production-332661c6.up.railway.app/api`
+
 ## Ringkasan endpoint
 
 Kolom **Auth**: `Bearer` berarti wajib mengirim header `Authorization: Bearer <token>`.

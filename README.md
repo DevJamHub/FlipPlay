@@ -11,9 +11,14 @@ Project ini adalah Demo Modul 6 Pemrograman Web: REST API dari Demo Modul 5 (JWT
 
 Dokumentasi endpoint ada di [API.md](API.md).
 
+Versi online (lihat bagian [Deployment](#deployment)):
+
+- Frontend (Vercel): https://flipplay-modul6.vercel.app
+- Backend (Railway): https://api-production-332661c6.up.railway.app/api
+
 ## Yang dibutuhkan
 
-- PHP 8.2 atau lebih baru, dan Composer
+- PHP 8.4 atau lebih baru, dan Composer (paket di `composer.lock` butuh minimal PHP 8.4.1)
 - MySQL (misalnya dari XAMPP)
 - Node.js 20.19+ atau 22.12+
 
@@ -153,6 +158,7 @@ Perubahan backend dari Modul 5: parameter `?sort=newest` untuk daftar media, dan
 | Base URL dari environment variable | `frontend/.env` dan `config.js` |
 | Dokumentasi endpoint | [API.md](API.md) |
 | Postman Collection | `postman/FlipPlay-Demo-Modul6.postman_collection.json` |
+| Deployment (nilai tambah) | Backend di Railway, frontend di Vercel, CORS hanya untuk domain Vercel. Lihat [Deployment](#deployment) |
 
 ## Postman
 
@@ -173,10 +179,71 @@ Token tersimpan otomatis saat request login dijalankan.
 | "Port 5173 is already in use" | Hentikan server Vite lain. Port sengaja dikunci karena hanya 5173 yang terdaftar di CORS |
 | Login creator gagal | Data awal belum ada. Jalankan `php artisan migrate:fresh --seed` |
 
-## Deployment (opsional)
+## Deployment
 
-Project ini belum di-deploy. Yang perlu disesuaikan kalau nanti di-deploy:
+Backend di-deploy ke **Railway**, frontend ke **Vercel**.
 
-- **Backend**: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` berisi URL publik backend, `CORS_ALLOWED_ORIGINS` berisi URL publik frontend, serta `APP_KEY` dan `JWT_SECRET` yang baru. Jalankan `php artisan migrate --seed --force` dan `php artisan storage:link`.
-- **Penyimpanan poster**: folder `storage/app/public` harus berada di volume permanen. Di banyak platform, file yang diunggah hilang setiap kali deploy ulang.
-- **Frontend**: root directory `frontend`, perintah build `npm run build`, folder hasil `dist`, dan `VITE_API_BASE_URL` diisi sebelum build.
+| Bagian | URL publik |
+| --- | --- |
+| Frontend | https://flipplay-modul6.vercel.app |
+| Backend (base URL API) | https://api-production-332661c6.up.railway.app/api |
+
+Akun contoh di bagian [Akun contoh](#akun-contoh) juga berlaku di versi online.
+
+### Backend di Railway
+
+Isi project Railway:
+
+- Service **MySQL** (template database Railway)
+- Service **api**: kode Laravel ini, di-build otomatis oleh Railpack (FrankenPHP, PHP 8.4)
+- Volume yang dipasang di `/app/storage/app/public`, supaya poster yang diunggah tidak hilang saat deploy ulang
+- Domain publik dari menu Networking > Generate Domain
+
+Variabel environment service **api**:
+
+| Variabel | Nilai |
+| --- | --- |
+| `APP_ENV` / `APP_DEBUG` | `production` / `false` |
+| `APP_KEY` | hasil `php artisan key:generate --show`, dibuat baru khusus production |
+| `APP_URL` | `https://${{RAILWAY_PUBLIC_DOMAIN}}`. Dipakai untuk membentuk `poster_url` |
+| `DB_CONNECTION` | `mysql` |
+| `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | referensi ke service MySQL: `${{MySQL.MYSQLHOST}}`, `${{MySQL.MYSQLPORT}}`, `${{MySQL.MYSQLDATABASE}}`, `${{MySQL.MYSQLUSER}}`, `${{MySQL.MYSQLPASSWORD}}` |
+| `JWT_SECRET` / `JWT_TTL` | string acak baru (minimal 32 karakter) / `60` |
+| `CORS_ALLOWED_ORIGINS` | `https://flipplay-modul6.vercel.app`. Hanya domain frontend, tanpa garis miring di akhir |
+| `LOG_CHANNEL` | `stderr`, supaya log tampil di Railway |
+| `RAILPACK_PHP_EXTENSIONS` | `pdo_mysql` |
+| `RAILWAY_RUN_UID` | `0`, supaya aplikasi bisa menulis ke volume |
+
+Setiap kali container dijalankan, [`start-container.sh`](start-container.sh) mengerjakan langkah berikut:
+
+1. Menjalankan migrasi
+2. Menjalankan seeder, tapi **hanya kalau tabel `users` masih kosong** (artinya hanya pada deploy pertama)
+3. Membuat link `public/storage` ke volume
+4. Membuat cache konfigurasi, lalu menyalakan server
+
+File ini menggantikan skrip startup bawaan Railpack, yang hanya menjalankan migrasi tanpa seeder.
+
+`bootstrap/app.php` juga memasang `trustProxies`. Railway menerima HTTPS lalu meneruskannya ke Laravel sebagai HTTP, jadi tanpa ini link pagination dari API akan tertulis `http://`.
+
+Deploy ulang dari folder project:
+
+```bash
+railway up --service api
+```
+
+### Frontend di Vercel
+
+- Project Vercel ditautkan ke folder `frontend/`. Framework Vite terdeteksi otomatis, dengan perintah build `npm run build` dan folder hasil `dist`.
+- Environment variable **Production**: `VITE_API_BASE_URL=https://api-production-332661c6.up.railway.app/api`. Nilai ini ditanam ke file JavaScript saat build, jadi setelah diubah, frontend harus di-deploy ulang.
+- [`frontend/.vercelignore`](frontend/.vercelignore) mencegah `.env` lokal, `node_modules`, dan `dist` ikut terunggah, karena Vercel CLI tidak membaca `.gitignore`.
+- Routing memakai hash (`#/studio`), jadi tidak perlu aturan rewrite.
+
+Deploy ulang dari folder `frontend`:
+
+```bash
+vercel deploy --prod
+```
+
+### Kalau domain frontend berganti
+
+Ubah `CORS_ALLOWED_ORIGINS` di Railway ke domain yang baru. Kalau tidak, browser menolak semua request dari frontend dengan pesan CORS. Request dari Postman tetap berhasil, karena aturan CORS hanya diterapkan browser.
