@@ -11,6 +11,19 @@ Project ini adalah Demo Modul 6 Pemrograman Web: REST API dari Demo Modul 5 (JWT
 
 Dokumentasi endpoint ada di [API.md](API.md).
 
+## Branch per modul
+
+Branch `main` berisi versi akhir (Modul 6). Demo tiap modul ada di branch-nya masing-masing:
+
+| Branch | Isi |
+| --- | --- |
+| [`modul1`](https://github.com/DevJamHub/FlipPlay/tree/modul1) | Halaman FlipPlay dengan HTML dan Tailwind CSS |
+| [`modul2`](https://github.com/DevJamHub/FlipPlay/tree/modul2) | The Vibe Grid dengan JavaScript dan Fetch API (kode sama dengan `modul1`) |
+| [`modul3`](https://github.com/DevJamHub/FlipPlay/tree/modul3) | Simulasi backend PHP OOP di terminal |
+| [`modul4`](https://github.com/DevJamHub/FlipPlay/tree/modul4) | REST API Laravel: CRUD media dan koleksi |
+| [`modul5`](https://github.com/DevJamHub/FlipPlay/tree/modul5) | JWT, role, Creator Studio, upload poster, CORS |
+| [`modul6`](https://github.com/DevJamHub/FlipPlay/tree/modul6) | Frontend yang terhubung ke API |
+
 Versi online (lihat bagian [Deployment](#deployment)):
 
 - Frontend (Vercel): https://flipplay-modul6.vercel.app
