@@ -1,16 +1,22 @@
 # FlipPlay: Demo Modul 1 (HTML dan Tailwind CSS)
 
-Halaman web FlipPlay, katalog anime, drama, dan manga: navbar, hero, fitur, koleksi, alur pengguna, FAQ, form kontak, dan footer.
-
-Demo Modul 1 dan Modul 2 dikerjakan dalam satu project, jadi kode di branch `modul1` dan `modul2` sama.
-
-| Modul | Materi | File |
-| --- | --- | --- |
-| 1 | Struktur halaman dan tampilan | `index.html`, `assets/` |
-| 2 | The Vibe Grid: ambil data dari API, pencarian, filter aura | `script.js`, section `#vibe-grid` di `index.html` |
+Landing page FlipPlay, platform hiburan digital yang menggabungkan anime, drama, manga, dan light novel dalam satu aplikasi web. Halaman ini dibuat dengan HTML semantik dan Tailwind CSS, tanpa JavaScript buatan sendiri.
 
 ## Cara menjalankan
 
-Buka `index.html` di browser. Butuh koneksi internet, karena Tailwind CSS dimuat dari CDN dan data anime diambil dari [AniList GraphQL API](https://graphql.anilist.co).
+Buka `index.html` di browser. Butuh koneksi internet, karena Tailwind CSS dimuat dari CDN.
 
-Penjelasan lengkap ada di [penjelasan.pdf](penjelasan.pdf).
+## Pemenuhan ketentuan
+
+| Ketentuan | Letaknya di `index.html` |
+| --- | --- |
+| HTML semantik | `header`, `nav`, `main`, `section`, `article`, `aside`, `footer` |
+| Styling dengan Tailwind CSS | Utility class, warna dan bayangan tambahan di `tailwind.config` |
+| Navbar | `<header>` |
+| Hero section | `<section>` pertama di dalam `<main>` |
+| Content section | `#fitur`, `#koleksi`, `#alur`, `#faq` |
+| Contact form | `#kontak` |
+| Footer | `<footer>` |
+| Responsif | Breakpoint `sm:`, `md:`, `lg:` |
+
+Kelanjutannya ada di Modul 2: halaman yang sama ditambah The Vibe Grid.

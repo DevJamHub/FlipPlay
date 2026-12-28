@@ -7,10 +7,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FlipPlay - The Vibe Grid</title>
+  <title>FlipPlay - Platform Hiburan Digital Terpadu</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Script The Vibe Grid (fetch data, search, dan filter aura). defer = dijalankan setelah HTML selesai dibaca -->
-  <script src="script.js" defer></script>
   <!-- Konfigurasi custom Tailwind CSS: menambahkan warna kustom (ink, coral, mint, amberglow, plum),
        font family (Inter), dan box-shadow kustom (glow, panel) -->
   <script>
@@ -51,7 +49,6 @@
       </a>
 
       <ul class="hidden items-center gap-8 text-sm font-semibold text-slate-200 md:flex">
-        <li><a class="transition hover:text-amberglow" href="#vibe-grid">Vibe Grid</a></li>
         <li><a class="transition hover:text-amberglow" href="#fitur">Fitur</a></li>
         <li><a class="transition hover:text-amberglow" href="#koleksi">Koleksi</a></li>
         <li><a class="transition hover:text-amberglow" href="#alur">Alur</a></li>
@@ -92,7 +89,7 @@
           </p>
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#vibe-grid"
+            <a href="#koleksi"
               class="rounded-lg bg-coral px-6 py-3 text-center font-bold text-white shadow-glow transition hover:bg-white hover:text-ink">
               Jelajahi Koleksi
             </a>
@@ -161,79 +158,6 @@
             </div>
           </div>
         </aside>
-      </div>
-    </section>
-
-    <!-- ==================== THE VIBE GRID ==================== -->
-    <!-- Halaman utama katalog FlipPlay. Data anime diambil dari AniList GraphQL API lewat script.js lalu
-         dirender ke dalam grid card. Berisi dua fitur:
-         1. Unified Search - input pencarian yang memfilter card berdasarkan judul secara real-time
-         2. Aura-Based Discovery - tombol aura (High Energy, Melancholy, Binge Mode, Cozy Night)
-            yang menyaring data yang sudah diambil menjadi subset sesuai aura
-         Tersedia juga loading state (skeleton card), error message + tombol coba lagi, dan empty state. -->
-    <section id="vibe-grid" class="bg-slate-100 py-16 md:py-24">
-      <div class="mx-auto max-w-7xl px-5 md:px-8">
-        <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div class="max-w-2xl">
-            <p class="text-sm font-black uppercase text-coral">The Vibe Grid</p>
-            <h2 class="mt-3 text-3xl font-black sm:text-4xl">Temukan tontonan yang pas dengan vibe kamu hari ini.</h2>
-          </div>
-          <p class="max-w-md leading-7 text-slate-600">Cari judul favoritmu atau pilih aura, dan FlipPlay langsung
-            menyaring anime populer dari AniList.</p>
-        </div>
-
-        <!-- Panel kontrol: Unified Search + tombol Aura -->
-        <div class="mt-10 rounded-lg bg-white p-4 shadow-sm sm:p-6">
-          <form id="search-form" role="search">
-            <label for="search-input" class="text-sm font-bold text-slate-700">Unified Search</label>
-            <div class="relative mt-2">
-              <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-3.5-3.5" stroke-linecap="round"></path>
-              </svg>
-              <input id="search-input" type="search" autocomplete="off"
-                placeholder="Cari judul anime, contoh: Naruto atau Attack on Titan"
-                class="w-full rounded-lg border border-slate-300 bg-white py-3 pl-12 pr-4 outline-none transition focus:border-coral focus:ring-4 focus:ring-coral/10" />
-            </div>
-          </form>
-
-          <div class="mt-6">
-            <p class="text-sm font-bold text-slate-700">Aura-Based Discovery</p>
-            <!-- Tombol aura dirender oleh JavaScript dari array "auras" di script.js -->
-            <div id="aura-list" class="mt-2 flex flex-wrap gap-2"></div>
-            <p id="aura-hint" class="mt-3 text-sm text-slate-500"></p>
-          </div>
-        </div>
-
-        <!-- Info jumlah hasil / teks loading -->
-        <p id="result-info" class="mt-6 flex min-h-6 flex-wrap items-center gap-2 text-sm text-slate-600"
-          aria-live="polite"></p>
-
-        <!-- Error message (disembunyikan sampai fetch gagal) -->
-        <div id="error-box" class="mt-4 hidden rounded-lg border-l-4 border-coral bg-white p-5 shadow-sm" role="alert">
-          <p class="font-black">Oops, data anime gagal dimuat.</p>
-          <p id="error-text" class="mt-1 text-sm text-slate-600"></p>
-          <button id="retry-button" type="button"
-            class="mt-4 rounded-lg bg-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-coral">
-            Coba lagi
-          </button>
-        </div>
-
-        <!-- Empty state (muncul jika hasil filter kosong) -->
-        <div id="empty-state"
-          class="mt-4 hidden rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p class="text-4xl" aria-hidden="true">🔍</p>
-          <p class="mt-3 font-black">Tidak ada judul yang cocok.</p>
-          <p class="mt-1 text-sm text-slate-600">Coba kata kunci lain atau pilih aura yang berbeda.</p>
-          <button id="reset-button" type="button"
-            class="mt-4 rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold transition hover:border-coral hover:text-coral">
-            Reset pencarian
-          </button>
-        </div>
-
-        <!-- Grid card hasil render data dari API -->
-        <div id="media-grid" class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"></div>
       </div>
     </section>
 
@@ -472,7 +396,6 @@
     <div class="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <p class="text-sm">&copy; 2026 FlipPlay. Platform hiburan digital terpadu.</p>
       <div class="flex flex-wrap gap-5 text-sm font-semibold">
-        <a class="transition hover:text-amberglow" href="#vibe-grid">Vibe Grid</a>
         <a class="transition hover:text-amberglow" href="#fitur">Fitur</a>
         <a class="transition hover:text-amberglow" href="#koleksi">Koleksi</a>
         <a class="transition hover:text-amberglow" href="#alur">Alur</a>
