@@ -17,8 +17,8 @@ Branch `main` berisi versi akhir (Modul 6). Demo tiap modul ada di branch-nya ma
 
 | Branch | Isi |
 | --- | --- |
-| [`modul1`](https://github.com/DevJamHub/FlipPlay/tree/modul1) | Halaman FlipPlay dengan HTML dan Tailwind CSS |
-| [`modul2`](https://github.com/DevJamHub/FlipPlay/tree/modul2) | The Vibe Grid dengan JavaScript dan Fetch API (kode sama dengan `modul1`) |
+| [`modul1`](https://github.com/DevJamHub/FlipPlay/tree/modul1) | Landing page FlipPlay dengan HTML dan Tailwind CSS |
+| [`modul2`](https://github.com/DevJamHub/FlipPlay/tree/modul2) | Landing page Modul 1 ditambah The Vibe Grid (JavaScript dan Fetch API) |
 | [`modul3`](https://github.com/DevJamHub/FlipPlay/tree/modul3) | Simulasi backend PHP OOP di terminal |
 | [`modul4`](https://github.com/DevJamHub/FlipPlay/tree/modul4) | REST API Laravel: CRUD media dan koleksi |
 | [`modul5`](https://github.com/DevJamHub/FlipPlay/tree/modul5) | JWT, role, Creator Studio, upload poster, CORS |
