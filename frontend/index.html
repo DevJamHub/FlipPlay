@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay</title>
+    <meta name="description" content="Katalog anime, drama, dan manga beserta koleksi pribadimu.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="masthead__inner">
+            <a class="brand" href="#/">FlipPlay</a>
+            <!-- Isi menu dibuat oleh renderNav() di js/app.js sesuai role pengguna -->
+            <nav class="nav" id="nav" aria-label="Menu utama"></nav>
+        </div>
+    </header>
+
+    <!-- Halaman aktif dipasang di sini oleh renderPage() di js/app.js -->
+    <main id="page" tabindex="-1"></main>
+
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+    <!-- Semua form memakai novalidate: validasi diserahkan ke Laravel (Form Request),
+         lalu error 422 dari server ditampilkan di bawah tiap field. -->
+
+    <template id="page-home">
+        <h1 class="visually-hidden">Katalog FlipPlay</h1>
+        <section class="feature" id="feature" aria-label="Konten terbaru" hidden></section>
+
+        <div class="wrap">
+            <div class="filters">
+                <div class="filters__types" id="type-filter" role="group" aria-label="Tipe media">
+                    <button type="button" class="chip" data-value="" aria-pressed="true">Semua</button>
+                    <button type="button" class="chip" data-value="anime" aria-pressed="false">Anime</button>
+                    <button type="button" class="chip" data-value="drama" aria-pressed="false">Drama</button>
+                    <button type="button" class="chip" data-value="manga" aria-pressed="false">Manga</button>
+                </div>
+                <label class="visually-hidden" for="search">Cari judul</label>
+                <input class="filters__search" id="search" type="search" placeholder="Cari judul" autocomplete="off">
+            </div>
+
+            <div class="status" id="media-status" role="status" aria-live="polite"></div>
+            <ul class="shelf" id="media-list"></ul>
+            <nav class="pagination" id="media-pagination" aria-label="Halaman katalog" hidden></nav>
+        </div>
+    </template>
+
+    <template id="page-login">
+        <section class="wrap wrap--form">
+            <h1>Masuk</h1>
+            <form class="form" id="login-form" novalidate>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" aria-describedby="error-email">
+                    <p class="field__error" id="error-email"></p>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="error-password">
+                    <p class="field__error" id="error-password"></p>
+                </div>
+                <p class="form-message" role="status" aria-live="polite"></p>
+                <button type="submit" class="btn btn--primary">Masuk</button>
+            </form>
+            <p class="aside">Belum punya akun? <a href="#/daftar">Daftar</a></p>
+        </section>
+    </template>
+
+    <template id="page-register">
+        <section class="wrap wrap--form">
+            <h1>Daftar akun</h1>
+            <form class="form" id="register-form" novalidate>
+                <div class="field">
+                    <label for="name">Nama</label>
+                    <input id="name" name="name" type="text" autocomplete="name" aria-describedby="error-name">
+                    <p class="field__error" id="error-name"></p>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" aria-describedby="error-email">
+                    <p class="field__error" id="error-email"></p>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="hint-password error-password">
+                    <p class="field__hint" id="hint-password">Minimal 8 karakter</p>
+                    <p class="field__error" id="error-password"></p>
+                </div>
+                <div class="field">
+                    <label for="password_confirmation">Ulangi password</label>
+                    <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password">
+                </div>
+                <p class="form-message" role="status" aria-live="polite"></p>
+                <button type="submit" class="btn btn--primary">Daftar</button>
+            </form>
+            <p class="aside">Sudah punya akun? <a href="#/masuk">Masuk</a></p>
+        </section>
+    </template>
+
+    <template id="page-collection">
+        <section class="wrap">
+            <h1>Koleksi saya</h1>
+            <div class="status" id="collection-status" role="status" aria-live="polite"></div>
+            <ul class="rows" id="collection-list"></ul>
+        </section>
+    </template>
+
+    <template id="page-studio">
+        <div class="wrap studio">
+            <section class="studio__form" aria-labelledby="studio-form-title">
+                <h1 id="studio-form-title">Tambah media</h1>
+
+                <form class="form" id="media-form" novalidate>
+                    <div class="field">
+                        <label for="type">Tipe</label>
+                        <select id="type" name="type" aria-describedby="error-type">
+                            <option value="anime">Anime</option>
+                            <option value="drama">Drama</option>
+                            <option value="manga">Manga</option>
+                        </select>
+                        <p class="field__error" id="error-type"></p>
+                    </div>
+                    <div class="field">
+                        <label for="title">Judul</label>
+                        <input id="title" name="title" type="text" autocomplete="off" aria-describedby="error-title">
+                        <p class="field__error" id="error-title"></p>
+                    </div>
+
+                    <!-- Hanya satu dari tiga field ini yang tampil, sesuai tipe yang dipilih -->
+                    <div class="field" data-detail="anime">
+                        <label for="studio">Studio animasi</label>
+                        <input id="studio" name="studio" type="text" autocomplete="off" aria-describedby="error-studio">
+                        <p class="field__error" id="error-studio"></p>
+                    </div>
+                    <div class="field" data-detail="drama" hidden>
+                        <label for="country">Negara asal</label>
+                        <input id="country" name="country" type="text" autocomplete="off" aria-describedby="error-country">
+                        <p class="field__error" id="error-country"></p>
+                    </div>
+                    <div class="field" data-detail="manga" hidden>
+                        <label for="author">Pengarang</label>
+                        <input id="author" name="author" type="text" autocomplete="off" aria-describedby="error-author">
+                        <p class="field__error" id="error-author"></p>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="field">
+                            <label for="release_year">Tahun rilis</label>
+                            <input id="release_year" name="release_year" type="number" aria-describedby="error-release_year">
+                            <p class="field__error" id="error-release_year"></p>
+                        </div>
+                        <div class="field">
+                            <label for="total_units" id="units-label">Jumlah episode</label>
+                            <input id="total_units" name="total_units" type="number" aria-describedby="error-total_units">
+                            <p class="field__error" id="error-total_units"></p>
+                        </div>
+                        <div class="field">
+                            <label for="rating">Rating (0–10)</label>
+                            <input id="rating" name="rating" type="number" step="0.1" aria-describedby="error-rating">
+                            <p class="field__error" id="error-rating"></p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="genres">Genre</label>
+                        <input id="genres" name="genres" type="text" autocomplete="off" aria-describedby="hint-genres error-genres">
+                        <p class="field__hint" id="hint-genres">Pisahkan dengan koma, maksimal 5. Contoh: Action, Drama</p>
+                        <p class="field__error" id="error-genres"></p>
+                    </div>
+                    <div class="field">
+                        <label for="synopsis">Sinopsis</label>
+                        <textarea id="synopsis" name="synopsis" rows="4" aria-describedby="error-synopsis"></textarea>
+                        <p class="field__error" id="error-synopsis"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="poster">Poster</label>
+                        <div class="upload">
+                            <img class="upload__preview" id="poster-preview" alt="Pratinjau poster" hidden>
+                            <div>
+                                <input id="poster" name="poster" type="file" accept=".jpg,.jpeg,.png,.webp" aria-describedby="hint-poster error-poster">
+                                <p class="field__hint" id="hint-poster">JPG, PNG, atau WEBP, maksimal 2 MB</p>
+                            </div>
+                        </div>
+                        <p class="field__error" id="error-poster"></p>
+                    </div>
+
+                    <p class="form-message" role="status" aria-live="polite"></p>
+                    <div class="actions">
+                        <button type="submit" class="btn btn--primary" id="media-submit">Simpan media</button>
+                        <button type="button" class="btn" id="cancel-edit" hidden>Batal ubah</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="studio__list" aria-labelledby="studio-list-title">
+                <h2 id="studio-list-title">Media buatanmu</h2>
+                <div class="status" id="studio-status" role="status" aria-live="polite"></div>
+                <ul class="rows" id="studio-list"></ul>
+                <nav class="pagination" id="studio-pagination" aria-label="Halaman media buatanmu" hidden></nav>
+            </section>
+        </div>
+    </template>
+
+    <template id="page-denied">
+        <section class="wrap wrap--form">
+            <h1 id="denied-title"></h1>
+            <p id="denied-text"></p>
+            <div class="actions" id="denied-actions"></div>
+        </section>
+    </template>
+</body>
+</html>

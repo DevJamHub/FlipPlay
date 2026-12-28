@@ -145,4 +145,16 @@ class Media extends Model
             ? $query->where('type', $type)
             : $query;
     }
+
+    /**
+     * Query scope: urutan daftar. Dipakai: Media::sorted('newest')
+     * newest = media terbaru dulu (dipakai frontend, supaya konten yang baru dibuat langsung
+     * terlihat di halaman pertama). Selain itu urut dari yang paling lama, sama seperti Modul 5.
+     */
+    public function scopeSorted(Builder $query, ?string $sort): Builder
+    {
+        return $sort === 'newest'
+            ? $query->orderByDesc('id')
+            : $query->orderBy('id');
+    }
 }

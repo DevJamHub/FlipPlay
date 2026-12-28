@@ -14,7 +14,7 @@ class MediaController extends Controller
 {
     /**
      * GET /api/media
-     * Query opsional: ?search=attack (cari judul), ?type=anime|drama|manga, ?page=2
+     * Query opsional: ?search=attack (cari judul), ?type=anime|drama|manga, ?sort=newest, ?page=2
      */
     public function index(Request $request)
     {
@@ -23,7 +23,7 @@ class MediaController extends Controller
             ->search($request->query('search'))  // query scope di Model Media
             ->ofType($request->query('type'))    // query scope di Model Media
             ->withCount('users')                  // jumlah pengguna yang mengoleksi
-            ->orderBy('id')
+            ->sorted($request->query('sort'))    // query scope di Model Media
             ->paginate(10)
             ->withQueryString();                  // link halaman berikutnya tetap membawa ?search=
 
