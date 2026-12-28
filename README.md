@@ -1,16 +1,19 @@
 # FlipPlay: Demo Modul 2 (JavaScript dan Fetch API)
 
-The Vibe Grid: 25 anime terpopuler dari AniList ditampilkan sebagai card, lengkap dengan pencarian judul secara real-time, filter aura, loading state, dan pesan error.
+Lanjutan landing page Modul 1, ditambah **The Vibe Grid**: 25 anime terpopuler dari [AniList GraphQL API](https://graphql.anilist.co) yang ditampilkan sebagai card.
 
-Demo Modul 1 dan Modul 2 dikerjakan dalam satu project, jadi kode di branch `modul1` dan `modul2` sama.
-
-| Modul | Materi | File |
-| --- | --- | --- |
-| 1 | Struktur halaman dan tampilan | `index.html`, `assets/` |
-| 2 | The Vibe Grid: ambil data dari API, pencarian, filter aura | `script.js`, section `#vibe-grid` di `index.html` |
+- **Unified Search**: menyaring card berdasarkan judul setiap kali pengguna mengetik.
+- **Aura-Based Discovery**: tombol aura yang menyaring anime sesuai suasana.
 
 ## Cara menjalankan
 
-Buka `index.html` di browser. Butuh koneksi internet, karena Tailwind CSS dimuat dari CDN dan data anime diambil dari [AniList GraphQL API](https://graphql.anilist.co).
+Buka `index.html` di browser. Butuh koneksi internet, karena Tailwind CSS dimuat dari CDN dan data anime diambil dari AniList.
+
+## Yang ditambahkan dari Modul 1
+
+| File | Perubahan |
+| --- | --- |
+| `index.html` | Section `#vibe-grid`, link Vibe Grid di navbar dan footer, dan tombol hero yang mengarah ke `#vibe-grid` |
+| `script.js` | Ambil data, render card, pencarian, filter aura, loading, dan pesan error |
 
 Penjelasan lengkap ada di [penjelasan.pdf](penjelasan.pdf).
