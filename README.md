@@ -1,6 +1,6 @@
-# FlipPlay: Demo Modul 1 (HTML dan Tailwind CSS)
+# FlipPlay: Demo Modul 2 (JavaScript dan Fetch API)
 
-Halaman web FlipPlay, katalog anime, drama, dan manga: navbar, hero, fitur, koleksi, alur pengguna, FAQ, form kontak, dan footer.
+The Vibe Grid: 25 anime terpopuler dari AniList ditampilkan sebagai card, lengkap dengan pencarian judul secara real-time, filter aura, loading state, dan pesan error.
 
 Demo Modul 1 dan Modul 2 dikerjakan dalam satu project, jadi kode di branch `modul1` dan `modul2` sama.
 
