@@ -2,14 +2,19 @@
 
 Katalog anime, drama, dan manga. Pengunjung bisa melihat katalog, pengguna yang login bisa menyimpan koleksi dan progresnya, dan creator bisa menambah konten beserta posternya lewat Creator Studio.
 
-Project ini adalah Demo Modul 6 Pemrograman Web: REST API dari Demo Modul 5 (JWT, role, Creator Studio, upload file, CORS) dihubungkan dengan frontend.
+Project ini dikembangkan bertahap selama satu semester Praktikum Pemrograman Web, dari landing page (Modul 1) sampai REST API Laravel yang terhubung dengan frontend (Modul 6).
+
+Langsung ke: [Cara menjalankan](#cara-menjalankan) | [Fitur dan cara penggunaan](#fitur-dan-cara-penggunaan) | [Dokumentasi endpoint](API.md)
 
 | Bagian | Teknologi | Folder |
 | --- | --- | --- |
 | Backend | Laravel 12, MySQL, JWT (`firebase/php-jwt`) | folder utama |
 | Frontend | HTML, CSS, JavaScript murni (ES Modules), Vite | [`frontend/`](frontend) |
 
-Dokumentasi endpoint ada di [API.md](API.md).
+Versi online (lihat bagian [Deployment](#deployment)):
+
+- Frontend (Vercel): https://flipplay-modul6.vercel.app
+- Backend (Railway): https://api-production-332661c6.up.railway.app/api
 
 ## Branch per modul
 
@@ -24,11 +29,6 @@ Branch `main` berisi versi akhir (Modul 6). Demo tiap modul ada di branch-nya ma
 | [`modul5`](https://github.com/DevJamHub/FlipPlay/tree/modul5) | JWT, role, Creator Studio, upload poster, CORS |
 | [`modul6`](https://github.com/DevJamHub/FlipPlay/tree/modul6) | Frontend yang terhubung ke API |
 
-Versi online (lihat bagian [Deployment](#deployment)):
-
-- Frontend (Vercel): https://flipplay-modul6.vercel.app
-- Backend (Railway): https://api-production-332661c6.up.railway.app/api
-
 ## Yang dibutuhkan
 
 - PHP 8.4 atau lebih baru, dan Composer (paket di `composer.lock` butuh minimal PHP 8.4.1)
@@ -39,11 +39,18 @@ Versi online (lihat bagian [Deployment](#deployment)):
 
 ### 1. Backend
 
-Nyalakan MySQL, buat database kosong bernama `flipplay_demo6`, lalu jalankan di folder utama:
+Nyalakan MySQL, lalu buat database kosong bernama `flipplay_demo6` (misalnya lewat phpMyAdmin). Setelah itu jalankan:
 
 ```bash
+git clone https://github.com/DevJamHub/FlipPlay.git
+cd FlipPlay
 composer install
 cp .env.example .env
+```
+
+Isi `.env` sudah cocok untuk XAMPP bawaan (user `root` tanpa password). Kalau pengaturan MySQL-mu berbeda, sesuaikan `DB_PORT`, `DB_USERNAME`, dan `DB_PASSWORD` dulu, baru lanjutkan:
+
+```bash
 php artisan key:generate
 php artisan jwt:secret
 php artisan storage:link
@@ -101,6 +108,48 @@ Semua akun memakai password `password123`.
 | `creator2@flipplay.test` | creator | Belum punya media |
 
 Pendaftaran selalu menghasilkan role `user`. Akun creator hanya dibuat lewat seeder, supaya orang tidak bisa mengangkat dirinya sendiri menjadi creator.
+
+## Fitur dan cara penggunaan
+
+Jalankan backend dan frontend dulu, lalu buka http://localhost:5173. Untuk mencoba fitur yang butuh login, pakai salah satu [akun contoh](#akun-contoh).
+
+### Semua pengunjung (tanpa login)
+
+| Fitur | Cara menggunakan |
+| --- | --- |
+| Melihat katalog | Buka **Beranda**. Media terbaru tampil besar di atas, sisanya di bawahnya. Kalau media lebih dari 10, pindah halaman dengan **Sebelumnya** dan **Berikutnya** |
+| Menyaring berdasarkan tipe | Tekan **Semua**, **Anime**, **Drama**, atau **Manga** di atas katalog |
+| Mencari judul | Ketik di kolom **Cari judul**. Hasilnya muncul sendiri tanpa menekan Enter, dan bisa digabung dengan filter tipe |
+| Membuat akun | Tekan **Daftar**, isi nama, email, dan password (minimal 8 karakter, diketik dua kali). Setelah berhasil, kamu langsung masuk dengan role `user` |
+| Masuk | Tekan **Masuk**, lalu isi email dan password |
+
+### Pengguna yang sudah login (`user` dan `creator`)
+
+| Fitur | Cara menggunakan |
+| --- | --- |
+| Menyimpan media ke koleksi | Di Beranda, tekan **Simpan ke koleksi** pada media yang diinginkan. Media yang sama tidak bisa tersimpan dua kali |
+| Melihat koleksi | Buka menu **Koleksi saya** |
+| Mencatat progres tonton atau baca | Di **Koleksi saya**, isi nomor episode atau chapter terakhir, lalu tekan **Simpan progres**. Statusnya berubah otomatis: Belum mulai, Sedang berjalan, atau Selesai |
+| Menghapus dari koleksi | Di **Koleksi saya**, tekan **Hapus dari koleksi** |
+| Keluar | Tekan **Keluar**. Token langsung dicabut di server, jadi tidak bisa dipakai lagi |
+
+### Khusus creator (Creator Studio)
+
+Masuk dengan `creator@flipplay.test` atau `creator2@flipplay.test`, lalu buka menu **Creator Studio**. Menu ini tidak muncul untuk role `user`, dan servernya juga menolak permintaan dari role tersebut (403).
+
+| Fitur | Cara menggunakan |
+| --- | --- |
+| Menambah media | Isi form **Tambah media**, lalu tekan **Simpan media**. Kolom khusus mengikuti tipe: studio untuk anime, negara asal untuk drama, pengarang untuk manga. Media baru langsung tampil paling atas di Beranda |
+| Mengunggah poster | Pilih gambar di kolom **Poster** sebelum menyimpan (JPG, PNG, atau WEBP, maksimal 2 MB). Pratinjaunya tampil di form |
+| Membuka file poster | Di daftar **Media buatanmu**, tekan **Buka file poster**. URL-nya publik, jadi bisa dibuka tanpa login |
+| Mengubah media atau mengganti poster | Tekan **Ubah**, perbaiki isinya, lalu tekan **Simpan perubahan** |
+| Menghapus media | Tekan **Hapus**, lalu konfirmasi. Poster dan data koleksi yang terkait ikut terhapus |
+
+Creator hanya bisa mengubah dan menghapus media buatannya sendiri.
+
+### REST API
+
+Semua fitur di atas juga bisa dipakai tanpa frontend, misalnya lewat Postman. Daftar endpoint beserta hak aksesnya ada di [API.md](API.md), dan cara mengimpor collection-nya ada di bagian [Postman](#postman).
 
 ## Skenario pengujian
 
